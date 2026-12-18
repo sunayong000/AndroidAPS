@@ -9,6 +9,9 @@ on:
         default: '3.4.2.6'
         type: choice
         options:
+          # ── 4.0.x (JDK 21) ──────────────────────────────
+          - 4.0.1
+          - 4.0.0
           # ── 3.4.x (JDK 21) ──────────────────────────────
           - 3.4.2.6
           - 3.4.2.4
@@ -214,10 +217,11 @@ jobs:
           git checkout refs/tags/${{ github.event.inputs.tagName }}
           echo "✅ Checked out tag ${{ github.event.inputs.tagName }}"
 
-      - name: Apply Equil BLE hardening (from fork master)
+      - name: Apply Equil BLE hardening (3.x only)
+        if: startsWith(github.event.inputs.tagName, '3.')
         run: |
           git checkout master -- pump/equil/src/main/kotlin/app/aaps/pump/equil/ble/EquilBLE.kt
-          echo "✅ Equil BLE hardening applied (branch equil-ble-fix / Phase 2)"
+          echo "✅ Equil BLE hardening applied (3.x branch)" 
 
       - name: Set BUILD_VARIANT
         run: |
